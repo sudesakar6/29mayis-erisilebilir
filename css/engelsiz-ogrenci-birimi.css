@@ -1,0 +1,68 @@
+/* =========================================================
+   ENGELSİZ ÖĞRENCİ BİRİMİ SAYFASI (html/engelsiz-ogrenci-birimi.html)
+   Ortak stiller (başlık, breadcrumb, belge-karti) ogrenci.css'ten gelir.
+   ========================================================= */
+
+.page-header.burs-header.eob-header { background-image: linear-gradient(rgba(0, 25, 50, 0.8), rgba(0, 25, 50, 0.9)), url('../images/kampus-genel.jpg'); }
+
+/* Giriş */
+.eob-giris { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.eob-giris-metin { font-size: 1.15rem; line-height: 1.75; color: #333333; margin: 0; }
+.eob-hizli-iletisim { background: #004b87; color: #ffffff; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.eob-hizli-iletisim h3 { color: #ffffff; font-size: 1.15rem; margin: 0 0 0.25rem; }
+.eob-hizli-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.6rem 0.9rem; border-radius: 8px; background: rgba(255, 255, 255, 0.12); color: #ffffff; font-weight: 700; text-decoration: none; overflow-wrap: normal; }
+.eob-hizli-link:hover { background: rgba(255, 255, 255, 0.22); }
+.eob-hizli-link:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }
+.eob-dahili { font-weight: 400; font-size: 0.9rem; opacity: 0.95; }
+
+/* Destekler */
+.eob-destek-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.25rem; }
+.eob-destek-kart { background: #ffffff; border: 1px solid #d5dde6; border-top: 5px solid #0e7d6b; border-radius: 10px; padding: 1.5rem; }
+.eob-destek-ikon { font-size: 2rem; line-height: 1; display: block; margin-bottom: 0.75rem; }
+.eob-destek-kart h3 { color: #002b4e; font-size: 1.15rem; margin: 0 0 0.5rem; }
+.eob-destek-kart p { color: #333333; line-height: 1.65; margin: 0; }
+.eob-destek-kart a { color: #004b87; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Komisyon */
+.eob-komisyon-listesi { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 1rem; }
+.eob-uye { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.25rem; border: 1px solid #d5dde6; border-left: 4px solid #1a497d; border-radius: 8px; background: #f8fafc; }
+.eob-uye.baskan { border-left-color: #c1324a; background: #fdf3f5; }
+.eob-uye-ad { font-weight: 700; color: #002b4e; }
+.eob-uye-gorev { color: #4a5560; font-size: 0.92rem; }
+.eob-baskan-etiket { align-self: flex-start; margin-top: 0.3rem; padding: 0.2rem 0.6rem; border-radius: 4px; background: #b0263c; color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+
+/* Belgeler: belge-karti'nın bağlantı sürümü */
+a.eob-belge-link { text-decoration: none; color: inherit; height: 100%; }
+a.eob-belge-link:focus-visible { outline: 3px solid #004b87; outline-offset: 2px; }
+.eob-belge-baslik { display: block; font-weight: 700; color: #004b87; line-height: 1.4; }
+.eob-belge-not { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: #4a5560; }
+
+/* İletişim */
+.eob-iletisim-kart { border: 1px solid #d5dde6; border-radius: 12px; padding: 1.75rem; background: #f4f6f9; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; justify-content: space-between; }
+.eob-iletisim-listesi { margin: 0; display: grid; gap: 0.75rem; flex: 1 1 420px; }
+.eob-iletisim-listesi div { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; }
+.eob-iletisim-listesi dt { font-weight: 700; color: #4a5560; }
+.eob-iletisim-listesi dd { margin: 0; color: #1a1a1a; overflow-wrap: anywhere; }
+.eob-iletisim-listesi a { color: #004b87; font-weight: 700; }
+.eob-iletisim-listesi a:focus-visible { outline: 3px solid #004b87; outline-offset: 2px; }
+.eob-ikincil { color: #4a5560; }
+.eob-iletisim-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.7rem 1.4rem; border-radius: 25px; background: #004b87; color: #ffffff; font-weight: 700; text-decoration: none; }
+.eob-iletisim-btn:hover { background: #002b4e; }
+.eob-iletisim-btn:focus-visible { outline: 3px solid #0e7d6b; outline-offset: 3px; }
+
+@media (max-width: 860px) {
+    .eob-giris { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+    .eob-iletisim-listesi div { grid-template-columns: 1fr; gap: 0.15rem; }
+    .eob-iletisim-kart { padding: 1.25rem; }
+}
+
+/* --- ENGELSİZ MOD --- */
+body.engelsiz-mod .eob-giris-metin, body.engelsiz-mod .eob-ikincil { color: #FFFF00 !important; }
+body.engelsiz-mod .eob-hizli-iletisim, body.engelsiz-mod .eob-destek-kart, body.engelsiz-mod .eob-uye, body.engelsiz-mod .eob-iletisim-kart { background: #000000 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .eob-hizli-iletisim *, body.engelsiz-mod .eob-destek-kart *, body.engelsiz-mod .eob-uye *, body.engelsiz-mod .eob-iletisim-kart *, body.engelsiz-mod .eob-belge-baslik, body.engelsiz-mod .eob-belge-not { color: #FFFF00 !important; }
+body.engelsiz-mod .eob-hizli-link, body.engelsiz-mod .eob-iletisim-btn, body.engelsiz-mod .eob-baskan-etiket { background: #000000 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .eob-hizli-link:hover, body.engelsiz-mod .eob-hizli-link:focus-visible, body.engelsiz-mod .eob-iletisim-btn:hover, body.engelsiz-mod .eob-iletisim-btn:focus-visible { background: #FFFF00 !important; color: #000000 !important; outline: 3px solid #FFFFFF !important; }
+body.engelsiz-mod .eob-hizli-link:hover *, body.engelsiz-mod .eob-hizli-link:focus-visible * { color: #000000 !important; }
+body.engelsiz-mod a.eob-belge-link:focus-visible, body.engelsiz-mod .eob-iletisim-listesi a:focus-visible { outline: 3px solid #FFFFFF !important; }

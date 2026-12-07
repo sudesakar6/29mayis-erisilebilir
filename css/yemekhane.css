@@ -1,0 +1,61 @@
+/* =========================================================
+   YEMEKHANE SAYFASI (html/yemekhane.html, js/yemekhane.js)
+   Haftalık tablo stilleri: css/akademik-takvim.css (.yemek-tablo)
+   ========================================================= */
+.page-header.burs-header.yemek-header { background-image: linear-gradient(rgba(0, 25, 50, 0.8), rgba(0, 25, 50, 0.9)), url('../images/yemekhane-gorsel.jpg'); }
+
+.ust-etiket { color: #1a497d !important; font-size: 0.85rem !important; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 0.3rem !important; }
+
+/* --- Günlük menü üst kısmı --- */
+.gunluk-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.2rem; }
+.gunluk-ust .gunluk-tarih { border: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.tarih-rozet { background: #d9ecfb; color: #1a497d; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+.bilgi-satiri { margin: 0.5rem 0 0 !important; font-size: 1rem !important; color: #555; }
+.gun-gezinme { display: flex; gap: 0.6rem; }
+.ok-dugme { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #c9d6e3; background: #ffffff; color: #1a497d; font-size: 1.8rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit; }
+.ok-dugme:hover:not(:disabled), .ok-dugme:focus-visible { background: #1a497d; color: #ffffff; outline: 3px solid #1a497d; outline-offset: 2px; }
+.ok-dugme:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.gun-secici { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.6rem; margin-bottom: 1.8rem; }
+.gun-dugme { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.8rem 0.5rem; border: 1px solid #c9d6e3; border-radius: 12px; background: #ffffff; color: #1a497d; cursor: pointer; font-family: inherit; transition: background 0.2s, color 0.2s; }
+.gun-dugme-ad { font-weight: 800; font-size: 0.95rem; }
+.gun-dugme-tarih { font-size: 0.85rem; color: #555; }
+.gun-dugme:hover, .gun-dugme:focus-visible { border-color: #1a497d; outline: 3px solid #1a497d; outline-offset: 2px; }
+.gun-dugme[aria-pressed="true"] { background: #0f2c4c; color: #ffffff; border-color: #0f2c4c; }
+.gun-dugme[aria-pressed="true"] .gun-dugme-tarih { color: #dbe7f3; }
+
+/* --- Günlük menü kartı --- */
+.menu-kart { background: #fffdf8; border: 1px solid #ece6da; border-radius: 22px; padding: 2rem; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
+.menu-kart-ust { display: flex; align-items: center; gap: 0.8rem; padding-bottom: 1.2rem; border-bottom: 1px solid #e6e1d6; }
+.menu-no { width: 38px; height: 38px; border-radius: 50%; background: #0f2c4c; color: #ffffff; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.menu-kart-ust h3 { color: #0f2c4c; font-size: 1.6rem; margin: 0; }
+.menu-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.menu-oge { padding: 1.3rem 0; border-bottom: 1px solid #e6e1d6; }
+.menu-oge:nth-child(odd) { padding-right: 1rem; }
+.menu-oge dt { color: #555; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.menu-oge dd { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.menu-ad { color: #1a497d; font-size: 1.35rem; line-height: 1.3; }
+.kcal-hap { background: #e8f5ec; color: #17673a; border: 1px solid #c4e3cf; border-radius: 999px; padding: 3px 12px; font-size: 0.85rem; font-weight: 600; }
+.menu-toplam { margin: 1.2rem 0 0 !important; color: #333 !important; font-size: 1.05rem !important; }
+.menu-toplam strong { color: #0f2c4c; }
+
+
+@media (max-width: 560px) {
+    .menu-izgara { grid-template-columns: 1fr; }
+    .menu-oge:nth-child(odd) { padding-right: 0; }
+    .menu-kart { padding: 1.4rem; }
+}
+
+/* --- Engelsiz mod --- */
+body.engelsiz-mod .ust-etiket, body.engelsiz-mod .bilgi-satiri, body.engelsiz-mod .gun-dugme-tarih { color: #FFFF00 !important; }
+body.engelsiz-mod .tarih-rozet { background: #FFFF00 !important; color: #000000 !important; }
+body.engelsiz-mod .ok-dugme, body.engelsiz-mod .gun-dugme { background: #000000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .gun-dugme[aria-pressed="true"], body.engelsiz-mod .ok-dugme:hover:not(:disabled), body.engelsiz-mod .ok-dugme:focus-visible { background: #FFFF00 !important; color: #000000 !important; }
+body.engelsiz-mod .gun-dugme[aria-pressed="true"] .gun-dugme-tarih { color: #000000 !important; }
+body.engelsiz-mod .gun-dugme:focus-visible { outline: 3px solid #FFFF00 !important; }
+body.engelsiz-mod .menu-kart-ust, body.engelsiz-mod .menu-oge { border-bottom-color: #FFFF00 !important; }
+body.engelsiz-mod .menu-no { background: #FFFF00 !important; color: #000000 !important; }
+body.engelsiz-mod .menu-kart-ust h3, body.engelsiz-mod .menu-oge dt, body.engelsiz-mod .menu-ad,
+body.engelsiz-mod .menu-toplam, body.engelsiz-mod .menu-toplam strong { color: #FFFF00 !important; }
+body.engelsiz-mod .kcal-hap { background: #000000 !important; color: #FFFF00 !important; border: 1px solid #FFFF00 !important; }
+body.engelsiz-mod .menu-kart { background: #000000 !important; border: 2px solid #FFFF00 !important; box-shadow: none !important; }

@@ -1,0 +1,42 @@
+{
+  "anaHaber": {
+    "resim": "images/kampus-genel.jpg",
+    "gun": "15",
+    "ay": "Ekim",
+    "kategori": "AKADEMİK",
+    "kategoriRenk": "red",
+    "baslik": "Yapay Zeka Destekli Oltalama Analiz Platformu \"Siber Nabız\" Üniversitemizde Geliştirildi",
+    "ozet": "Öğrencilerimiz tarafından kuluçka merkezinde geliştirilen ve siber güvenlik alanında yenilikçi çözümler sunan proje, ulusal yarışmalarda finale kalmayı başardı.",
+    "link": "html/kampanyalar.html"
+  },
+  "kucukHaberler": [
+    {
+      "resim": "images/kampus-kutuphane.jpg",
+      "baslik": "Yüksek Etkili Yayın Yoğunluğunda Türkiye'de Lider",
+      "tarih": "18 Ekim 2026",
+      "kategori": "AKADEMİK",
+      "kategoriRenk": "red"
+    },
+    {
+      "resim": "images/kampus-yesil.jpg",
+      "baslik": "Power BI ile Hazırlanan Yeni Kampüs Analiz Raporu Yayımlandı",
+      "tarih": "17 Ekim 2026",
+      "kategori": "KAMPÜS",
+      "kategoriRenk": "teal"
+    },
+    {
+      "resim": "images/kampus-ogrenci.jpg",
+      "baslik": "Dijital Dönüşümde Dev Erasmus+ Projesi",
+      "tarih": "15 Ekim 2026",
+      "kategori": "AKADEMİK",
+      "kategoriRenk": "red"
+    },
+    {
+      "resim": "images/kampus-genel.jpg",
+      "baslik": "Kritik Teknolojilerde İnsan Kaynağı Hamlesi",
+      "tarih": "12 Ekim 2026",
+      "kategori": "AKADEMİK",
+      "kategoriRenk": "red"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+/* =========================================================
+   İLETİŞİM SAYFASI (html/iletisim.html + js/iletisim.js)
+   ========================================================= */
+
+.page-header.iletisim-header { background: linear-gradient(rgba(0, 25, 50, 0.8), rgba(0, 25, 50, 0.9)), url('../images/kampus-genel.jpg') no-repeat center center; background-size: cover; }
+.page-header.iletisim-header p { color: #ffffff; font-size: 1.15rem; margin-top: 0.75rem; text-shadow: 1px 1px 6px rgba(0,0,0,0.5); }
+
+/* --- A) Hızlı iletişim kartları --- */
+.hizli-iletisim-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1.25rem; }
+.hizli-kart { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.5rem; border: 1px solid #d5dde6; border-top: 5px solid #004b87; border-radius: 10px; background: #ffffff; color: #1a1a1a; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.hizli-kart.yesil { border-top-color: #0e7d6b; }
+.hizli-kart.kirmizi { border-top-color: #c1324a; }
+.hizli-kart.lacivert { border-top-color: #002b4e; }
+a.hizli-kart:hover, a.hizli-kart:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+a.hizli-kart:focus-visible { outline: 3px solid #004b87; outline-offset: 3px; }
+.hizli-kart-ikon { font-size: 2rem; line-height: 1; }
+.hizli-kart-baslik { font-size: 0.9rem; font-weight: 700; color: #4a5560; text-transform: uppercase; letter-spacing: 0.04em; margin: 0.5rem 0 0; }
+.hizli-kart-deger { font-size: 1.05rem; font-weight: 700; color: #004b87; overflow-wrap: normal; }
+.hizli-kart-not { font-size: 0.85rem; color: #4a5560; }
+
+/* --- B) Ana yerleşke: bilgi + harita --- */
+.yerleske-blok { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0; border: 1px solid #d5dde6; border-radius: 12px; overflow: hidden; background: #ffffff; }
+.yerleske-bilgi { padding: 2rem; background: #f4f6f9; }
+.yerleske-bilgi h3 { color: #002b4e; font-size: 1.35rem; margin: 0 0 1.25rem; }
+.bilgi-listesi { margin: 0; display: grid; gap: 1rem; }
+.bilgi-listesi dt { font-weight: 700; color: #4a5560; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.bilgi-listesi dt .bilgi-ikon { margin-right: 0.35rem; }
+.bilgi-listesi dd { margin: 0.15rem 0 0 1.75rem; color: #1a1a1a; font-size: 1rem; line-height: 1.5; }
+.bilgi-listesi dd a { color: #004b87; font-weight: 600; }
+.bilgi-listesi dd a:focus-visible, .yerleske-bilgi .harita-link:focus-visible { outline: 3px solid #004b87; outline-offset: 2px; }
+.harita-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.5rem; padding: 0.7rem 1.25rem; min-height: 44px; border-radius: 25px; background: #004b87; color: #ffffff; font-weight: 700; text-decoration: none; }
+.harita-link:hover { background: #002b4e; }
+.yerleske-harita { min-height: 360px; position: relative; background: #e9edf2; }
+.yerleske-harita iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Harita çerçevesi klavyeyle odaklanır; odak görünür olsun (WCAG 2.4.7). Odak çerçevenin
+   içindeki belgeye geçtiği için halka, haritanın kapsayıcısına :focus-within ile çizilir. */
+.yerleske-harita:focus-within { outline: 4px solid #004b87; outline-offset: 3px; }
+body.engelsiz-mod .yerleske-harita:focus-within { outline: 4px solid #FFFF00 !important; outline-offset: 3px; }
+
+/* --- C) Diğer konumlar --- */
+.konum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; }
+.konum-kart { border: 1px solid #d5dde6; border-left: 5px solid #0e7d6b; border-radius: 10px; padding: 1.5rem; background: #ffffff; }
+.konum-kart h3 { color: #002b4e; font-size: 1.15rem; margin: 0 0 1rem; }
+.konum-kart .bilgi-listesi { gap: 0.75rem; }
+.konum-kart .harita-link { background: #0e7d6b; margin-top: 1.25rem; }
+.konum-kart .harita-link:hover { background: #0a5e50; }
+.konum-kart .harita-link:focus-visible { outline: 3px solid #004b87; outline-offset: 2px; }
+
+/* --- D) Ulaşım --- */
+.ulasim-panel { border: 1px solid #d5dde6; border-radius: 10px; margin-bottom: 1rem; background: #ffffff; }
+.ulasim-panel summary { cursor: pointer; padding: 1.1rem 1.25rem; font-weight: 700; font-size: 1.1rem; color: #002b4e; min-height: 44px; list-style-position: inside; }
+.ulasim-panel summary:focus-visible { outline: 3px solid #004b87; outline-offset: 2px; }
+.ulasim-panel[open] summary { border-bottom: 1px solid #d5dde6; background: #f4f6f9; border-radius: 10px 10px 0 0; }
+.ulasim-govde { padding: 1.25rem; }
+.ulasim-govde h3 { color: #004b87; font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+.ulasim-govde h3:first-child { margin-top: 0; }
+.ulasim-govde p { color: #333333; line-height: 1.65; margin: 0 0 0.75rem; }
+.otobus-tablo-alani { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 6px; position: relative; }
+.otobus-tablo-alani:focus-visible { outline: 3px solid #004b87; outline-offset: 2px; }
+.otobus-tablo { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.otobus-tablo caption { text-align: left; padding: 0.75rem; font-weight: 700; color: #002b4e; }
+.otobus-tablo th, .otobus-tablo td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+.otobus-tablo thead th { background: #004b87; color: #ffffff; }
+.otobus-tablo tbody tr:nth-child(even) { background: #f8fafc; }
+.otobus-tablo tbody th { white-space: nowrap; }
+.tablo-notu { font-size: 0.85rem; color: #4a5560; margin: 0.75rem 0 0 !important; line-height: 1.6 !important; }
+.hat-no { display: inline-block; min-width: 3.2rem; text-align: center; padding: 0.2rem 0.5rem; border-radius: 6px; background: #002b4e; color: #ffffff; font-weight: 700; }
+
+/* --- E) İletişim formu --- */
+.form-geri-bildirim { grid-column: 1 / -1; }
+.form-geri-bildirim:empty { display: none; }
+.form-geri-bildirim:focus { outline: 3px solid #004b87; outline-offset: 2px; }
+.form-blok { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.iletisim-formu { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; }
+.form-alan { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-alan.tam { grid-column: 1 / -1; }
+.form-alan label { font-weight: 700; color: #002b4e; }
+.form-alan .zorunlu { color: #b0263c; }
+.form-alan input, .form-alan textarea { font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: 2px solid #5a6b7d; border-radius: 8px; background: #ffffff; color: #1a1a1a; min-height: 44px; }
+.form-alan textarea { min-height: 150px; resize: vertical; }
+.form-alan input:focus-visible, .form-alan textarea:focus-visible { outline: 3px solid #004b87; outline-offset: 2px; border-color: #004b87; }
+.form-alan input[aria-invalid="true"], .form-alan textarea[aria-invalid="true"] { border-color: #b0263c; background: #fff7f8; }
+.alan-ipucu { font-size: 0.85rem; color: #4a5560; }
+.alan-hata { font-size: 0.9rem; color: #b0263c; font-weight: 700; }
+.alan-hata:empty { display: none; }
+.onay-alani { grid-column: 1 / -1; display: flex; gap: 0.6rem; align-items: flex-start; }
+.onay-alani input { width: 24px; height: 24px; margin-top: 0.15rem; accent-color: #004b87; flex-shrink: 0; }
+.onay-alani label { color: #1a1a1a; }
+.onay-alani a { color: #004b87; font-weight: 700; }
+.form-alt { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.gonder-btn { background: #004b87; color: #ffffff; border: none; border-radius: 25px; padding: 0.85rem 2rem; min-height: 48px; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.gonder-btn:hover { background: #002b4e; }
+.gonder-btn:focus-visible { outline: 3px solid #0e7d6b; outline-offset: 3px; }
+.form-bilgi-notu { font-size: 0.9rem; color: #4a5560; margin: 0; }
+.hata-ozeti { grid-column: 1 / -1; border: 2px solid #b0263c; background: #fff7f8; border-radius: 8px; padding: 1rem 1.25rem; }
+.hata-ozeti h3 { color: #b0263c; font-size: 1.05rem; margin: 0 0 0.5rem; }
+.hata-ozeti ul { margin: 0; padding-left: 1.25rem; }
+.hata-ozeti a { color: #b0263c; font-weight: 700; }
+.basari-mesaji { grid-column: 1 / -1; border: 2px solid #0e7d6b; background: #e9f5f3; color: #0a4d42; border-radius: 8px; padding: 1rem 1.25rem; font-weight: 600; }
+
+.form-yan-kart { background: #002b4e; color: #ffffff; border-radius: 12px; padding: 1.75rem; }
+.form-yan-kart h3 { color: #ffffff; font-size: 1.2rem; margin: 0 0 1rem; }
+.form-yan-kart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.form-yan-kart li { display: flex; gap: 0.6rem; line-height: 1.5; }
+.form-yan-kart a { color: #ffffff; font-weight: 700; }
+.form-yan-kart a:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+    .yerleske-blok, .form-blok { grid-template-columns: 1fr; }
+    .yerleske-harita { min-height: 300px; }
+}
+@media (max-width: 600px) {
+    .iletisim-formu { grid-template-columns: 1fr; }
+    .yerleske-bilgi, .konum-kart { padding: 1.25rem; }
+    .page-header.iletisim-header p { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    a.hizli-kart { transition: none; }
+    a.hizli-kart:hover, a.hizli-kart:focus-visible { transform: none; }
+}
+
+/* --- İLETİŞİM ENGELSİZ MOD --- */
+body.engelsiz-mod .page-header.iletisim-header { background: #000000 !important; border-bottom: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .page-header.iletisim-header p { color: #FFFF00 !important; text-shadow: none !important; }
+body.engelsiz-mod .hizli-kart, body.engelsiz-mod .yerleske-blok, body.engelsiz-mod .yerleske-bilgi, body.engelsiz-mod .konum-kart, body.engelsiz-mod .ulasim-panel, body.engelsiz-mod .form-yan-kart, body.engelsiz-mod .hata-ozeti, body.engelsiz-mod .basari-mesaji { background: #000000 !important; border: 2px solid #FFFF00 !important; color: #FFFF00 !important; }
+body.engelsiz-mod .hizli-kart *, body.engelsiz-mod .yerleske-bilgi *, body.engelsiz-mod .konum-kart *, body.engelsiz-mod .ulasim-panel *, body.engelsiz-mod .form-yan-kart *, body.engelsiz-mod .hata-ozeti *, body.engelsiz-mod .form-alan label, body.engelsiz-mod .alan-ipucu, body.engelsiz-mod .alan-hata, body.engelsiz-mod .onay-alani label, body.engelsiz-mod .onay-alani a, body.engelsiz-mod .form-bilgi-notu { color: #FFFF00 !important; }
+body.engelsiz-mod a.hizli-kart:hover, body.engelsiz-mod a.hizli-kart:focus-visible { background: #333333 !important; outline: 3px solid #FFFF00 !important; }
+body.engelsiz-mod .harita-link, body.engelsiz-mod .gonder-btn { background: #000000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .harita-link:hover, body.engelsiz-mod .harita-link:focus-visible, body.engelsiz-mod .gonder-btn:hover, body.engelsiz-mod .gonder-btn:focus-visible { background: #FFFF00 !important; color: #000000 !important; }
+body.engelsiz-mod .ulasim-panel[open] summary { background: #111111 !important; border-bottom: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .otobus-tablo-alani { border-color: #FFFF00 !important; }
+body.engelsiz-mod .otobus-tablo th, body.engelsiz-mod .otobus-tablo td { background: #000000 !important; color: #FFFF00 !important; border-bottom: 1px solid #FFFF00 !important; }
+body.engelsiz-mod .hat-no { background: #000000 !important; color: #FFFF00 !important; border: 1px solid #FFFF00 !important; }
+body.engelsiz-mod .form-alan input, body.engelsiz-mod .form-alan textarea { background: #000000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .form-alan input:focus-visible, body.engelsiz-mod .form-alan textarea:focus-visible, body.engelsiz-mod .ulasim-panel summary:focus-visible { outline: 3px solid #FFFFFF !important; }
+body.engelsiz-mod .yerleske-harita { border-left: 2px solid #FFFF00 !important; }
+.onay-alani .alan-hata { display: block; }
+
+/* Üst menüden bölüme gelindiğinde başlığa programla odak verilir; fare kullanıcılarına çerçeve gösterme */
+.content-section h2[tabindex="-1"]:focus { outline: none; }
+.content-section h2[tabindex="-1"]:focus-visible { outline: 3px solid #004b87; outline-offset: 4px; }
+body.engelsiz-mod .content-section h2[tabindex="-1"]:focus-visible { outline: 3px solid #FFFFFF !important; }
+
+/* Dar ekranda uzun e-posta adresleri kartı ekran dışına itmesin (WCAG 1.4.10) */
+.konum-kart, .yerleske-bilgi { min-width: 0; }
+.bilgi-listesi dd { overflow-wrap: anywhere; }
+body.engelsiz-mod .otobus-tablo tbody tr, body.engelsiz-mod .yerleske-harita { background: #000000 !important; }

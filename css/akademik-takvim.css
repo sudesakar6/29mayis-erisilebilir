@@ -1,0 +1,153 @@
+/* =========================================================
+   AKADEMİK TAKVİM MODALI – ORTAK STİLLER
+   Kullanan sayfalar: html/ogrenci.html, html/akademik.html
+   Betik: js/akademik-takvim.js
+   Not: .takvim-modal-* ve .modal-kapat-btn sınıflarını Haftalık Ders Programı
+   modalı da (ogrenci.css > dp-*) kullanır.
+   ========================================================= */
+
+.takvim-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 43, 78, 0.7); /* Lacivert transparan arkaplan */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.takvim-modal-overlay.active {
+    display: flex;
+}
+
+.takvim-modal-content {
+    background: #ffffff;
+    width: 90%;
+    max-width: 750px;
+    max-height: 85vh;
+    border-radius: 12px;
+    padding: 2.5rem;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .takvim-modal-content { animation: none; }
+}
+
+.modal-kapat-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: #f4f6f9;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #002b4e;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.modal-kapat-btn:hover {
+    background: #c1324a;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-kapat-btn:focus-visible {
+    outline: 3px solid #004b87;
+    outline-offset: 2px;
+}
+
+/* Takvimi açan düğme <button> olduğunda tarayıcı varsayılanlarını sıfırla */
+button.takvim-btn { border: none; cursor: pointer; font-family: inherit; }
+
+/* Takvim başlıkları */
+.takvim-modal-baslik { color: #004b87; border-bottom: 2px solid #18a999; padding-bottom: 10px; margin: 0 3rem 20px 0; }
+.takvim-donem-baslik { color: #ffffff; padding: 10px; border-radius: 6px 6px 0 0; margin: 0; }
+.takvim-donem-baslik.guz { background: #002b4e; }
+.takvim-donem-baslik.bahar { background: #0e7d6b; }
+
+/* Modaldaki tablolar (puan-tablosu stilleri ogrenci.css'te olduğu için burada modal kapsamında da tanımlandı;
+   böylece ogrenci.css yüklemeyen sayfalarda da aynı görünür) */
+.takvim-modal-content .table-responsive {
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    overflow-x: auto;
+}
+.takvim-modal-content .table-responsive + .takvim-donem-baslik { margin-top: 2rem; }
+.takvim-modal-content .puan-tablosu { width: 100%; border-collapse: collapse; background: #ffffff; text-align: left; font-size: 0.95rem; }
+.takvim-modal-content .puan-tablosu th,
+.takvim-modal-content .puan-tablosu td { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+.takvim-tablo tbody th { font-weight: 700; color: #1a1a1a; width: 55%; }
+.takvim-modal-content .puan-tablosu tbody tr:nth-child(even) { background: #f8fafc; }
+.takvim-modal-content .puan-tablosu tbody tr:hover { background: #e9f0f7; }
+
+@media (max-width: 600px) {
+    .takvim-modal-content { width: 100%; max-height: 100vh; height: 100vh; border-radius: 0; padding: 1.5rem 1rem; }
+    .takvim-modal-content .puan-tablosu th,
+    .takvim-modal-content .puan-tablosu td { padding: 10px; font-size: 0.9rem; }
+}
+
+/* =========================================================
+   PORTAL PENCERESİ + HAFTALIK YEMEK TABLOSU (js/portal-yemek.js, html/yemekhane.html)
+   ========================================================= */
+button.system-item { font: inherit; cursor: pointer; }
+.portal-modal-icerik { max-width: 960px; }
+.portal-alt-baslik { color: #1a497d; font-size: 1.1rem; margin: 0 0 0.8rem; }
+.portal-baglantilar { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.portal-baglantilar a { display: inline-flex; align-items: center; gap: 6px; padding: 0.55rem 1rem; border: 1px solid #c9d6e3; border-radius: 999px; color: #1a497d; font-weight: 600; text-decoration: none; background: #f4f8fc; }
+.portal-baglantilar a:hover, .portal-baglantilar a:focus-visible { background: #1a497d; color: #ffffff; outline: 3px solid #1a497d; outline-offset: 2px; }
+.portal-hafta { font-weight: 400; font-size: 0.9em; opacity: 0.9; margin-left: 0.4rem; }
+.portal-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.portal-dugme { background: #1a497d; color: #ffffff; padding: 0.8rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.portal-dugme:hover, .portal-dugme:focus-visible { background: #0f2c4c; outline: 3px solid #1a497d; outline-offset: 2px; }
+.portal-dis-link { color: #1a497d; font-weight: 600; }
+
+.yemek-tablo-kap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 0 0 8px 8px; }
+.yemek-tablo { width: 100%; min-width: 720px; border-collapse: collapse; background: #ffffff; text-align: left; font-size: 0.95rem; }
+.yemek-tablo th, .yemek-tablo td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.yemek-tablo thead th { background: #e9f0f7; color: #1a497d; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.yemek-tablo tbody th { color: #1a1a1a; white-space: nowrap; }
+.yemek-tablo tbody tr:nth-child(even) { background: #f8fafc; }
+.yemek-tablo .tablo-tarih { display: block; font-weight: 400; color: #555; font-size: 0.85rem; }
+.yemek-tablo .kcal-kucuk { color: #555; font-size: 0.85em; white-space: nowrap; }
+.yemek-tablo .toplam-hucre { font-weight: 700; color: #1a497d; white-space: nowrap; }
+.yemek-tablo tr.bugun-satir { background: #fff8e1 !important; box-shadow: inset 4px 0 0 #c1324a; }
+.bugun-rozet { display: inline-block; margin-top: 4px; background: #c1324a; color: #ffffff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.yemek-not { color: #555; font-size: 0.95rem; margin-top: 0.8rem; }
+
+body.engelsiz-mod .portal-alt-baslik, body.engelsiz-mod .portal-dis-link, body.engelsiz-mod .yemek-not { color: #FFFF00 !important; }
+body.engelsiz-mod .portal-baglantilar a, body.engelsiz-mod .portal-dugme { background: #000000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .portal-baglantilar a:hover, body.engelsiz-mod .portal-baglantilar a:focus-visible,
+body.engelsiz-mod .portal-dugme:hover, body.engelsiz-mod .portal-dugme:focus-visible { background: #FFFF00 !important; color: #000000 !important; }
+body.engelsiz-mod .yemek-tablo-kap { border-color: #FFFF00 !important; }
+body.engelsiz-mod .yemek-tablo { background: #000000 !important; }
+body.engelsiz-mod .yemek-tablo th, body.engelsiz-mod .yemek-tablo td, body.engelsiz-mod .yemek-tablo .tablo-tarih,
+body.engelsiz-mod .yemek-tablo .kcal-kucuk, body.engelsiz-mod .yemek-tablo .toplam-hucre { color: #FFFF00 !important; border-bottom-color: #FFFF00 !important; }
+body.engelsiz-mod .yemek-tablo thead th, body.engelsiz-mod .yemek-tablo tbody tr:nth-child(even) { background: #111111 !important; }
+body.engelsiz-mod .yemek-tablo tr.bugun-satir { background: #333333 !important; box-shadow: inset 4px 0 0 #FFFF00; }
+body.engelsiz-mod .bugun-rozet { background: #FFFF00 !important; color: #000000 !important; }
+
+/* Modal Engelsiz Mod Kuralları */
+body.engelsiz-mod .takvim-modal-overlay { background: rgba(0, 0, 0, 0.9) !important; backdrop-filter: none !important; }
+body.engelsiz-mod .takvim-modal-content { background: #000000 !important; border: 3px solid #FFFF00 !important; }
+body.engelsiz-mod .takvim-modal-content h2, body.engelsiz-mod .takvim-modal-content h3 { color: #FFFF00 !important; background: #111111 !important; border-bottom: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .modal-kapat-btn { background: #000000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .modal-kapat-btn:hover, body.engelsiz-mod .modal-kapat-btn:focus { background: #FFFF00 !important; color: #000000 !important; }
+body.engelsiz-mod .takvim-modal-content .table-responsive { border-color: #FFFF00 !important; }
+body.engelsiz-mod .takvim-modal-content .puan-tablosu { background: #000000 !important; }
+body.engelsiz-mod .takvim-modal-content .puan-tablosu th,
+body.engelsiz-mod .takvim-modal-content .puan-tablosu td { color: #FFFF00 !important; border-bottom: 1px solid #FFFF00 !important; }
+body.engelsiz-mod .takvim-modal-content .puan-tablosu tbody tr:nth-child(even) { background: #111111 !important; }
+body.engelsiz-mod .takvim-modal-content .puan-tablosu tbody tr:hover { background: #333333 !important; }

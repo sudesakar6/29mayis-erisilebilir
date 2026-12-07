@@ -1,0 +1,62 @@
+/* =========================================================
+   AKADEMİK KADRO (html/akademik.html, js/akademik.js)
+   Fakülte → bölüm → öğretim elemanları. Renk kontrastları WCAG AA.
+   ========================================================= */
+.kd .kd-arama { margin: 1.5rem 0 2rem; }
+.kd .kd-arama label { display: block; font-weight: 700; color: #0f2c4c; margin-bottom: 0.5rem; }
+.kd .kd-arama input { width: 100%; max-width: 560px; min-height: 50px; padding: 0.6rem 1rem; font: inherit; font-size: 1.05rem;
+    border: 2px solid #6b7c8f; border-radius: 8px; background: #fff; color: #1b1b1b; }
+.kd .kd-ipucu { font-size: 0.92rem !important; color: #4a4a4a !important; margin: 0.4rem 0 0 !important; }
+
+/* Fakülte / bölüm seçimi (ders programı filtresiyle aynı görünüm) */
+.kd-filtre { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem 1.25rem;
+    background: #f4f6f9; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; margin: 0 0 1.5rem; }
+.kd-alan { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.kd-alan label { font-weight: 700; color: #002b4e; font-size: 0.95rem; }
+.kd-alan select { min-height: 48px; padding: 0.5rem 0.75rem; font: inherit; font-size: 1rem; color: #1b1b1b; background: #fff;
+    border: 2px solid #6b7c8f; border-radius: 8px; }
+.kd-alan select:disabled { background: #eceff3; color: #5b6470; cursor: not-allowed; }
+.kd-alan select:focus-visible { outline: 3px solid #1a497d; outline-offset: 2px; box-shadow: 0 0 0 5px #d9ecfb; }
+
+/* Sonuç kutusu (hem arama hem bölüm listesi) */
+.kd-sonuc { margin-bottom: 1.5rem; }
+.kd-ara-sonuc { margin-top: 1rem; }
+.kd-sonuc-baslik { background: #002b4e; color: #fff; padding: 10px 14px; border-radius: 8px 8px 0 0; margin: 0; font-size: 1.1rem; }
+.kd-sonuc-govde { border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px; padding: 1.1rem; background: #fbfcfe; }
+.kd-ara-sonuc .kd-sonuc-govde { max-height: 560px; overflow-y: auto; }
+
+/* Liste */
+.kd-kisiler { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 1rem; }
+.kd-kisi { display: flex; gap: 1rem; background: #fff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 1.1rem 1.2rem; }
+.kd-bas { flex-shrink: 0; width: 54px; height: 54px; border-radius: 50%; background: #e3edf8; color: #0f2c4c;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+.kd-kisi-icerik { min-width: 0; }
+.kd-kisi h4 { margin: 0 0 0.5rem; color: #0f2c4c; font-size: 1.05rem; line-height: 1.35; }
+.kd-unvan { display: block; font-size: 0.85rem; font-weight: 600; color: #4a4a4a; }
+.kd-kisi dl { margin: 0; display: grid; gap: 0.25rem; font-size: 0.93rem; }
+.kd-kisi dl div { display: flex; gap: 0.5rem; }
+.kd-kisi dt { flex: 0 0 4.6rem; font-weight: 700; color: #3d3d3d; }
+.kd-kisi dd { margin: 0; color: #2b2b2b; overflow-wrap: anywhere; }
+.kd-kisi dd a { color: #1a497d; text-decoration: underline; text-underline-offset: 2px; }
+.kd-profil { display: inline-block; margin-top: 0.6rem; font-size: 0.9rem; font-weight: 700; color: #1a497d; }
+.kd-alt-baslik { margin: 1.8rem 0 0.8rem; color: #0f2c4c; font-size: 1.05rem; }
+.kd-sayi { font-weight: 600; color: #4a4a4a; }
+.kd-yari { margin: 0; padding-left: 1.2rem; columns: 2 280px; column-gap: 2rem; }
+.kd-yari li { margin-bottom: 0.4rem; break-inside: avoid; color: #2b2b2b; }
+.kd-yari .kd-unvan { display: inline; }
+.kd-yari-birim { color: #4a4a4a; font-size: 0.88rem; }
+.kd-yok { background: #fff8e1; border-left: 6px solid #e0c46c; padding: 1rem; border-radius: 8px; }
+.kd-kaynak { margin-top: 2rem !important; font-size: 0.92rem !important; color: #4a4a4a !important; }
+.kd-kaynak a { color: #1a497d; }
+
+
+/* Engelsiz Sürüm */
+body.engelsiz-mod .kd .kd-arama label, body.engelsiz-mod .kd .kd-ipucu, body.engelsiz-mod .kd-alan label,
+body.engelsiz-mod .kd-kisi h4, body.engelsiz-mod .kd-unvan, body.engelsiz-mod .kd-kisi dt, body.engelsiz-mod .kd-kisi dd,
+body.engelsiz-mod .kd-alt-baslik, body.engelsiz-mod .kd-sayi, body.engelsiz-mod .kd-yari li, body.engelsiz-mod .kd-yari-birim,
+body.engelsiz-mod .kd-kaynak { color: #FFFF00 !important; }
+body.engelsiz-mod .kd-filtre, body.engelsiz-mod .kd-sonuc-govde, body.engelsiz-mod .kd-kisi, body.engelsiz-mod .kd-yok {
+    background: #000 !important; color: #FFFF00 !important; border: 2px solid #FFFF00 !important; }
+body.engelsiz-mod .kd-sonuc-baslik, body.engelsiz-mod .kd-bas { background: #FFFF00 !important; color: #000 !important; }
+body.engelsiz-mod .kd .kd-arama input, body.engelsiz-mod .kd-alan select { background: #000 !important; color: #FFFF00 !important; border: 3px solid #FFFF00 !important; }
+body.engelsiz-mod .kd a { color: #FFFF00 !important; text-decoration: underline !important; }

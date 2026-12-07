@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Sayfa - İstanbul 29 Mayıs Üniversitesi</title>
+    <link rel="stylesheet" href="css/ana-sayfa.css">
+    <link rel="stylesheet" href="css/css.css">
+    <link rel="stylesheet" href="css/akademik-takvim.css">
+    <link rel="stylesheet" href="css/sesli-komut.css">
+    <link rel="stylesheet" href="css/site-tanitim.css">
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
+
+    <header>
+        <div class="top-bar">
+            <div class="logo-container">
+                <a href="index.html" class="logo-link" title="Ana Sayfaya Dön">
+                    <img src="images/logo.png" alt="İstanbul 29 Mayıs Üniversitesi Logosu" class="site-logo">
+                    <h1>İstanbul 29 Mayıs Üniversitesi</h1>
+                </a>
+            </div>
+
+            <div class="top-right-actions">
+                <button type="button" id="btn-site-tanitim" class="btn-switch btn-site-tanitim" aria-haspopup="dialog" aria-label="Web Sitesi Tanıtımı"><span aria-hidden="true">🎬</span> <span class="btn-text">Web Sitesi Tanıtımı</span></button>
+                <button id="btn-who-is" class="btn-switch btn-who-is" title="29 Mayıs Kimdir?">🎓 <span class="btn-text">29 Mayıs Kimdir?</span></button>
+
+                <div class="location-dropdown-wrapper">
+                    <button id="btn-location" class="action-icon-btn" aria-label="İletişim ve Ulaşım Menüsü" aria-haspopup="true" aria-expanded="false">📍</button>
+                    <div id="location-menu" class="dropdown-menu">
+                        <a href="tel:+902164740860" class="dropdown-item"><span class="drop-icon" aria-hidden="true">📞</span><div class="drop-text"><span class="light-text">Telefon</span><span class="bold-text">0 216 474 08 60</span></div></a>
+                        <a href="html/iletisim.html#harita" class="dropdown-item"><span class="drop-icon" aria-hidden="true">📍</span><div class="drop-text"><span class="light-text">29 Mayıs</span><span class="bold-text">Harita</span></div></a>
+                        <a href="html/iletisim.html#ulasim" class="dropdown-item"><span class="drop-icon" aria-hidden="true">🚍</span><div class="drop-text"><span class="light-text">29 Mayıs</span><span class="bold-text">Ulaşım</span></div></a>
+                        <a href="html/iletisim.html#form" class="dropdown-item"><span class="drop-icon" aria-hidden="true">🎧</span><div class="drop-text"><span class="light-text">29 Mayıs</span><span class="bold-text">İletişim</span></div></a>
+                    </div>
+                </div>
+                <div class="accessibility-switch">
+                    <button id="btn-accessibility" class="btn-switch" title="Engelsiz Sürüme Geç" aria-pressed="false">♿ <span class="btn-text">Engelsiz Sürüm</span></button>
+                </div>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menüyü Aç" aria-expanded="false" aria-controls="mainNav">☰</button>
+            </div>
+        </div>
+
+        <nav class="main-nav" id="mainNav">
+            <ul>
+                <li><a href="index.html" class="active" aria-current="page">Ana Sayfa</a></li>
+                <li><a href="html/kurumsal.html">Kurumsal</a></li>
+                <li><a href="html/akademik.html">Akademik</a></li>
+                <li><a href="html/arastirma.html">Araştırma</a></li>
+                <li><a href="html/ogrenci.html">Öğrenci</a></li>
+                <li><a href="html/kutuphane.html">Kütüphane</a></li>
+                <li><a href="html/haberler.html">Haberler & Etkinlikler</a></li>
+                <li><a href="html/iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="hero-section" id="mainHero" role="region" aria-label="Öne çıkan duyurular">
+            <div class="hero-slide active" style="background-image: url('images/kampus-genel.jpg');">
+                <div class="hero-content"><h2>Geleceğinizi Bilimle Şekillendirin.<br>Hoş Geldiniz.</h2></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/kampus-yesil.jpg');">
+                <div class="hero-content"><h2>Şehrin Kalbinde<br>"Yeşil Kampüs" Ayrıcalığı.</h2></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/kampus-kutuphane.jpg');">
+                <div class="hero-content"><h2>Türkiye'nin En Kapsamlı<br>İhtisas Kütüphanesi.</h2></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/kampus-ogrenci.jpg');">
+                <div class="hero-content"><h2>Sadece Bir Diploma Değil,<br>Tam Donanımlı Bir Gelecek.</h2></div>
+            </div>
+            <div class="slider-dots-container">
+                <div class="slider-dots" id="heroDots" role="group" aria-label="Slayt seçimi">
+                    <button type="button" class="dot active" data-slide="0" aria-label="Slayt 1" aria-current="true"></button>
+                    <button type="button" class="dot" data-slide="1" aria-label="Slayt 2" aria-current="false"></button>
+                    <button type="button" class="dot" data-slide="2" aria-label="Slayt 3" aria-current="false"></button>
+                    <button type="button" class="dot" data-slide="3" aria-label="Slayt 4" aria-current="false"></button>
+                </div>
+                <!-- Duraklat/Oynat kontrolü js/ana-sayfa.js tarafından buraya otomatik eklenir -->
+            </div>
+            <a href="#haberler" class="scroll-down" aria-label="29 Mayıs'ı keşfet: aşağı kaydır">
+                <span class="scroll-text" aria-hidden="true">29 Mayıs'ı<br>keşfet</span>
+                <div class="mouse-container">
+                    <div class="mouse" aria-hidden="true"><div class="wheel"></div></div>
+                    <div class="swipe-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path d="M6.75 1a.75.75 0 0 1 .75.75V8a.5.5 0 0 0 1 0V5.467l.086-.004c.316-.014.637-.008.816.027.134.027.294.096.448.182.077.042.15.147.15.314V8a.5.5 0 0 0 1 0V6.435l.106-.01c.316-.024.584-.01.708.04.118.046.3.207.486.43.081.096.15.19.2.259V8.5a.5.5 0 1 0 1 0v-1h.342a1 1 0 0 1 .956 1.293l-2.06 6.18a1.5 1.5 0 0 1-1.424 1.027H6.146a1.5 1.5 0 0 1-1.32-.795l-2.45-4.9a1.5 1.5 0 0 1 2.688-1.342l.536 1.072V1.75A.75.75 0 0 1 6.75 1z"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <section class="news-section" id="haberler" tabindex="-1" aria-labelledby="haberler-baslik">
+            <div class="news-header">
+                <div class="news-title"><h2 id="haberler-baslik">HABERLER</h2><p>Son Gelişmeler ve Yenilikçi Çözümlerden Haberdar Olun</p></div>
+                <a href="html/haberler.html#haberler" class="btn-all-news">Tüm Haberler <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="news-grid" id="haberler-alani"></div>
+        </section>
+
+        <section class="two-column-lists">
+            <div class="list-column"><div class="section-header"><h2>Yaklaşan Etkinlikler</h2><a class="see-all-link" href="html/haberler.html#etkinlikler">Tüm etkinlikler <span aria-hidden="true">&rarr;</span></a></div><div class="list-container" id="etkinlikler-alani"></div></div>
+            <div class="list-column"><div class="section-header"><h2>Duyurular & Haberler</h2><a class="see-all-link" href="html/haberler.html#duyurular">Tüm duyurular <span aria-hidden="true">&rarr;</span></a></div><div class="list-container" id="duyurular-alani"></div></div>
+        </section>
+
+        <section class="two-column-cards">
+            <div class="vertical-card"><h3>Aday Öğrenci</h3><p>Burs olanakları, taban puanlar ve kampüs yaşamı hakkında detaylı bilgi alın.</p><a href="html/ogrenci.html">İncele &rarr;</a></div>
+            <div class="vertical-card"><h3>Akademik Takvim</h3><p>Güz ve bahar yarıyıllarına ait güncel akademik ve sınav takvimine ulaşın.</p><a href="html/ogrenci.html">İncele &rarr;</a></div>
+        </section>
+
+        <section class="system-access-bar">
+            <a href="https://mail.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="system-item"><span class="icon" aria-hidden="true">✉️</span><span class="text">Webmail<span class="sr-only"> (yeni sekmede açılır)</span></span></a>
+            <a href="https://obs.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="system-item"><span class="icon" aria-hidden="true">🎓</span><span class="text">Öğrenci Bilgi Sistemi<span class="sr-only"> (yeni sekmede açılır)</span></span></a>
+            <a href="https://obs.29mayis.edu.tr/oibs/akademik/login.aspx" target="_blank" rel="noopener noreferrer" class="system-item"><span class="icon" aria-hidden="true">👨‍🏫</span><span class="text">Akademik Bilgi Sistemi<span class="sr-only"> (yeni sekmede açılır)</span></span></a>
+            <a href="html/ogrenci.html" class="system-item"><span class="icon" aria-hidden="true">👤</span><span class="text">Aday Öğrenci</span></a>
+            <a href="html/iletisim.html" class="system-item"><span class="icon" aria-hidden="true">☎️</span><span class="text">Rehber</span></a>
+            <button type="button" class="system-item" data-portal-yemek data-kok="" aria-haspopup="dialog"><span class="icon" aria-hidden="true">🌐</span><span class="text">Portal</span></button>
+            <a href="https://www.29mayis.edu.tr/tr/ihaleler" target="_blank" rel="noopener noreferrer" class="system-item"><span class="icon" aria-hidden="true">⚖️</span><span class="text">İhaleler<span class="sr-only"> (yeni sekmede açılır)</span></span></a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><span aria-hidden="true">📧</span> <a href="mailto:29mayis@29mayis.edu.tr">29mayis@29mayis.edu.tr</a> <span aria-hidden="true">|</span> <span aria-hidden="true">📞</span> <a href="tel:+902164740860">+90 216 474 08 60</a></p>
+            <p>&copy; 2026 İstanbul 29 Mayıs Üniversitesi. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <div class="floating-buttons-container">
+        <button id="btn-scroll-top" class="floating-btn scroll-top-btn" aria-label="Yukarı Çık" title="Başa Dön"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg></button>
+        <button id="btn-floating-accessibility" class="floating-btn accessibility-btn" aria-label="Engelsiz Sürüme Geç" title="Engelsiz Sürüme Geç" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg></button>
+    </div>
+
+    <button id="btn-floating-menu" class="floating-menu-btn" aria-label="Hızlı Erişim Menüsünü Aç" title="Hızlı Erişim" aria-expanded="false" aria-controls="quick-access-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+
+    <div id="quick-access-menu" class="quick-access-overlay" aria-hidden="true" aria-label="Hızlı erişim paneli">
+        <button id="btn-close-menu" class="close-menu-btn" aria-label="Menüyü Kapat"><span aria-hidden="true">✖</span></button>
+        <div class="qa-container">
+            <div class="qa-left">
+                <h2>29 MAYIS<br><span>HIZLI ERİŞİM</span></h2>
+                <div class="qa-pill-links">
+                    <a href="html/kurumsal.html#sayilarla-29-mayis">SAYILARLA 29 MAYIS</a>
+                    <a href="html/ogrenci.html#kampus-yasami">KAMPÜS YAŞAMI</a>
+                    <a href="html/ogrenci.html">ÜNİVERSİTEYE KAYIT</a>
+                    <a href="html/iletisim.html#form">29 MAYIS'A DESTEK</a>
+                    <button type="button" class="open-video-modal" aria-haspopup="dialog">29 MAYIS KİMDİR?</button>
+                    <a href="https://mail.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer">E-POSTA<span class="sr-only"> (yeni sekmede açılır)</span></a>
+                    <a href="html/iletisim.html">ULAŞIM</a>
+                </div>
+                <div class="qa-contact"><p>29mayis@29mayis.edu.tr</p><h3>0 216 474 08 60</h3></div>
+            </div>
+            <div class="qa-right">
+                <div class="qa-tabs">
+                    <button class="qa-tab active" data-target="akademik">🏛️ AKADEMİK</button>
+                    <button class="qa-tab" data-target="ogrenci">🎓 ÖĞRENCİ</button>
+                    <button class="qa-tab" data-target="genel">🏢 GENEL & İDARİ</button>
+                </div>
+                <div class="qa-grid">
+                    <a href="https://obs.29mayis.edu.tr/oibs/akademik/login.aspx" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="akademik"><span class="qa-icon" aria-hidden="true">👨‍🏫</span><span class="qa-text">AKADEMİK BİLGİ SİSTEMİ</span></a>
+                    <a href="html/ogrenci.html#detay-uzem" class="qa-card" data-category="akademik"><span class="qa-icon" aria-hidden="true">💻</span><span class="qa-text">UZAKTAN EĞİTİM (UZEM)</span></a>
+                    <a href="html/arastirma.html" class="qa-card" data-category="akademik"><span class="qa-icon" aria-hidden="true">🔬</span><span class="qa-text">BİLİMSEL ARAŞTIRMA PROJELERİ (BAP)</span></a>
+                    <a href="html/kutuphane.html" class="qa-card" data-category="akademik"><span class="qa-icon" aria-hidden="true">📚</span><span class="qa-text">KÜTÜPHANE VE İSAM</span></a>
+                    <a href="https://akademik.yok.gov.tr/AkademikArama/" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="akademik"><span class="qa-icon" aria-hidden="true">📊</span><span class="qa-text">AKADEMİK PERFORMANS (YÖKSİS)<span class="sr-only"> (yeni sekmede açılır)</span></span></a>
+                    <a href="html/ogrenci.html#detay-yonetmelik" class="qa-card" data-category="akademik"><span class="qa-icon" aria-hidden="true">📋</span><span class="qa-text">AKADEMİK FORMLAR VE YÖNERGELER</span></a>
+
+                    <a href="https://obs.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="ogrenci" style="display: none;"><span class="qa-icon" aria-hidden="true">🪪</span><span class="qa-text">ÖĞRENCİ BİLGİ SİSTEMİ</span></a>
+                    <a href="html/ogrenci.html" class="qa-card" data-category="ogrenci" style="display: none;"><span class="qa-icon" aria-hidden="true">📅</span><span class="qa-text">AKADEMİK TAKVİM</span></a>
+                    <a href="html/yemekhane.html" class="qa-card" data-category="ogrenci" style="display: none;"><span class="qa-icon" aria-hidden="true">🍽️</span><span class="qa-text">YEMEKHANE MENÜSÜ</span></a>
+                    <a href="html/ogrenci.html#detay-erasmus" class="qa-card" data-category="ogrenci" style="display: none;"><span class="qa-icon" aria-hidden="true">🌍</span><span class="qa-text">ERASMUS & ULUSLARARASI OFİS</span></a>
+                    <a href="html/ogrenci.html#kampus-yasami" class="qa-card" data-category="ogrenci" style="display: none;"><span class="qa-icon" aria-hidden="true">🎭</span><span class="qa-text">ÖĞRENCİ KULÜPLERİ (SKS)</span></a>
+                    <a href="html/ogrenci.html#detay-pdr" class="qa-card" data-category="ogrenci" style="display: none;"><span class="qa-icon" aria-hidden="true">🧠</span><span class="qa-text">PSİKOLOJİK DANIŞMANLIK (PDRO)</span></a>
+
+                    <a href="https://portal.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="genel" style="display: none;"><span class="qa-icon" aria-hidden="true">📑</span><span class="qa-text">EBYS (ELEKTRONİK BELGE YÖNETİMİ)<span class="sr-only"> (yeni sekmede açılır)</span></span></a>
+                    <a href="https://mail.29mayis.edu.tr/" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="genel" style="display: none;"><span class="qa-icon" aria-hidden="true">✉️</span><span class="qa-text">PERSONEL WEBMAIL</span></a>
+                    <a href="https://www.29mayis.edu.tr/en/administrative-management" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="genel" style="display: none;"><span class="qa-icon" aria-hidden="true">👥</span><span class="qa-text">İNSAN KAYNAKLARI<span class="sr-only"> (yeni sekmede açılır)</span></span></a>
+                    <a href="https://filehost.29mayis.edu.tr/upload/2026/03/31/kalite_yonergesi.pdf" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="genel" style="display: none;"><span class="qa-icon" aria-hidden="true">✅</span><span class="qa-text">KALİTE KOORDİNATÖRLÜĞÜ<span class="sr-only"> (PDF, yeni sekmede açılır)</span></span></a>
+                    <a href="html/iletisim.html#form" class="qa-card" data-category="genel" style="display: none;"><span class="qa-icon" aria-hidden="true">🛠️</span><span class="qa-text">BİLGİ İŞLEM DESTEK TALEBİ</span></a>
+                    <a href="https://www.29mayis.edu.tr/tr/ihaleler" target="_blank" rel="noopener noreferrer" class="qa-card" data-category="genel" style="display: none;"><span class="qa-icon" aria-hidden="true">⚖️</span><span class="qa-text">İHALELER VE SATIN ALMA</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAM EKRAN VİDEO MODALI -->
+    <div id="video-modal" class="video-modal-overlay" aria-hidden="true">
+        <div class="video-modal-content" role="dialog" aria-modal="true" aria-labelledby="video-modal-baslik">
+            <h2 id="video-modal-baslik" class="sr-only">29 Mayıs Kimdir? Tanıtım Videosu</h2>
+            <button id="close-video-modal" class="close-video-btn" aria-label="Videoyu Kapat"><span aria-hidden="true">✖</span></button>
+            <video id="promo-video" controls>
+                Tarayıcınız video etiketini desteklemiyor.
+            </video>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/site-tanitim-veri.js"></script>
+    <script src="js/site-tanitim.js"></script>
+    <script src="js/haber-veri.js"></script>
+    <script src="js/ana-sayfa.js"></script>
+    <script src="js/yemek-listesi-veri.js"></script>
+    <script src="js/portal-yemek.js"></script>
+    <script src="js/sesli-komut.js"></script>
+</body>
+</html>

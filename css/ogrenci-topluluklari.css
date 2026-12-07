@@ -1,0 +1,77 @@
+.page-header.topluluk-header { background: linear-gradient(rgba(0, 25, 50, 0.8), rgba(0, 25, 50, 0.9)), url('../images/kampus-ogrenci.jpg') no-repeat center center; background-size: cover; }
+.topluluk-giris { font-size: 1.1rem; color: #555; }
+/* =========================================================
+   ÖĞRENCİ TOPLULUKLARI SAYFASI (html/ogrenci-topluluklari.html)
+   Geniş ekranda iki sütun: solda bilgi ve kulüp listesi, sağda sayfa kaydırılırken
+   yerinde kalan QR alanı (position: sticky). 960 pikselin altında tek sütun, QR üstte.
+   ========================================================= */
+.ot-duzen { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 2.5rem; align-items: start; }
+.ot-ana > p { font-size: 1.1rem; color: #555; margin-bottom: 1.5rem; }
+.ot-ana h2 { color: #1a497d; font-size: 1.3rem; margin: 2rem 0 0.8rem; }
+
+.ot-ozet { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+.ot-ozet li { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1rem 1.2rem; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.ot-ozet strong { color: #1a497d; font-size: 2rem; line-height: 1.1; }
+.ot-ozet span { color: #555; font-size: 0.95rem; }
+
+.ot-adimlar { margin: 0 0 1rem 1.4rem; color: #333; line-height: 1.7; }
+.ot-adimlar li { margin-bottom: 0.4rem; padding-left: 0.2rem; }
+.ot-adimlar a, .ot-iletisim a, .ot-kaynak a { color: #1a497d; font-weight: 700; text-underline-offset: 3px; }
+.ot-adimlar a:focus-visible, .ot-iletisim a:focus-visible, .ot-kaynak a:focus-visible { outline: 3px solid #1a497d; outline-offset: 2px; border-radius: 3px; }
+.ot-iletisim { color: #333; margin: 0; }
+
+.ot-filtre { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.6rem; }
+.ot-alan { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 220px; min-width: 0; }
+.ot-alan label { font-weight: 700; color: #1a497d; }
+.ot-alan input, .ot-alan select { font: inherit; padding: 0.7rem 0.9rem; border: 2px solid #64748b; border-radius: 10px; background: #fff; color: #1e293b; min-height: 48px; width: 100%; box-sizing: border-box; }
+.ot-alan input:focus-visible, .ot-alan select:focus-visible { outline: 3px solid #1a497d; outline-offset: 2px; border-color: #1a497d; }
+.ot-sonuc { font-weight: 600; color: #334155; margin: 0 0 1rem; }
+
+.ot-grup { margin-bottom: 1.6rem; }
+.ot-grup h3 { color: #1a497d; font-size: 1.1rem; margin: 0 0 0.7rem; }
+.ot-grup-sayi { color: #555; font-weight: 500; font-size: 0.95rem; }
+.ot-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 0.8rem; }
+.ot-kulup { background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #1a497d; border-radius: 10px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.ot-kulup[hidden], .ot-grup[hidden] { display: none; }
+.ot-kulup-ad { font-weight: 700; color: #1e293b; line-height: 1.35; }
+.ot-kulup-bilgi { color: #555; font-size: 0.9rem; }
+.ot-ig { color: #a3214a; font-weight: 600; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; align-self: flex-start; padding: 2px 0; }
+.ot-ig:hover { color: #1a497d; }
+.ot-ig:focus-visible { outline: 3px solid #1a497d; outline-offset: 2px; border-radius: 3px; }
+.ot-ig-yok { color: #555; font-size: 0.9rem; font-style: italic; }
+.ot-kaynak { color: #555; font-size: 0.9rem; margin-top: 1rem; }
+
+/* Sağdaki QR alanı: sayfa kaydırılırken ekranda kalır */
+.ot-qr { position: sticky; top: 96px; align-self: start; }
+.ot-qr-kart { background: linear-gradient(160deg, #1a497d, #0f2f55); color: #fff; border-radius: 18px; padding: 1.5rem; box-shadow: 0 10px 25px rgba(15, 47, 85, 0.25); text-align: center; }
+.ot-qr-kart h2 { color: #fff; font-size: 1.25rem; margin: 0 0 0.6rem; border: 0; padding: 0; }
+.ot-qr-kart p { color: #e2ecf7; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1rem; }
+.ot-qr-gorsel { background: #fff; border-radius: 14px; padding: 14px; width: 228px; max-width: 100%; margin: 0 auto; box-sizing: border-box; }
+.ot-qr-gorsel img { display: block; width: 100%; height: auto; }
+.ot-qr-gorsel img[hidden] { display: none; }
+.ot-qr-yer { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; border: 3px dashed #64748b; border-radius: 10px; color: #334155; font-weight: 700; font-size: 0.95rem; padding: 0.5rem; }
+.ot-qr-yer[hidden] { display: none; }
+.ot-qr-yer span { font-size: 3rem; line-height: 1; color: #64748b; }
+.ot-qr-buton { display: inline-block; margin-top: 1rem; background: #fff; color: #1a497d; font-weight: 700; text-decoration: none; padding: 0.7rem 1.4rem; border-radius: 999px; min-height: 24px; }
+.ot-qr-buton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 960px) {
+    .ot-duzen { grid-template-columns: 1fr; }
+    .ot-qr { position: static; order: -1; }
+}
+
+/* Engelsiz Sürüm */
+body.engelsiz-mod .ot-ana > p, body.engelsiz-mod .ot-ana h2, body.engelsiz-mod .ot-adimlar, body.engelsiz-mod .ot-iletisim,
+body.engelsiz-mod .ot-sonuc, body.engelsiz-mod .ot-grup h3, body.engelsiz-mod .ot-grup-sayi, body.engelsiz-mod .ot-kaynak,
+body.engelsiz-mod .ot-alan label, body.engelsiz-mod .ot-kulup-ad, body.engelsiz-mod .ot-kulup-bilgi, body.engelsiz-mod .ot-ig-yok,
+body.engelsiz-mod .ot-ozet strong, body.engelsiz-mod .ot-ozet span { color: #FFFF00 !important; }
+body.engelsiz-mod .ot-adimlar a, body.engelsiz-mod .ot-iletisim a, body.engelsiz-mod .ot-kaynak a, body.engelsiz-mod .ot-ig { color: #FFFFFF !important; }
+body.engelsiz-mod .ot-ozet li, body.engelsiz-mod .ot-kulup { background: #000 !important; border: 2px solid #FFFF00 !important; box-shadow: none !important; }
+body.engelsiz-mod .ot-alan input, body.engelsiz-mod .ot-alan select { background: #000 !important; color: #FFFF00 !important; border-color: #FFFF00 !important; }
+body.engelsiz-mod .ot-alan input::placeholder { color: #e6e600; }
+body.engelsiz-mod .ot-qr-kart { background: #000 !important; border: 2px solid #FFFF00; box-shadow: none; }
+body.engelsiz-mod .ot-qr-kart h2, body.engelsiz-mod .ot-qr-kart p { color: #FFFF00 !important; }
+body.engelsiz-mod .ot-qr-buton { background: #FFFF00 !important; color: #000 !important; }
+body.engelsiz-mod .ot-adimlar a:focus-visible, body.engelsiz-mod .ot-ig:focus-visible, body.engelsiz-mod .ot-alan input:focus-visible,
+body.engelsiz-mod .ot-alan select:focus-visible, body.engelsiz-mod .ot-kaynak a:focus-visible, body.engelsiz-mod .ot-iletisim a:focus-visible { outline-color: #FFFFFF; }
+/* QR kodun okunabilmesi için Engelsiz Sürüm'de de beyaz zemin üzerinde kalır */
